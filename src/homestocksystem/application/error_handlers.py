@@ -1,4 +1,4 @@
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, redirect, request, url_for
 from pydantic import ValidationError
 from sqlalchemy.exc import IntegrityError
 
@@ -13,11 +13,7 @@ def add_error_handlers(app: Flask):
             field = error["loc"][0]
             errors[field] = error["msg"]
 
-        return render_template(
-            request.referrer or url_for("index_page"),
-            errors=errors,
-            form_data=request.form,
-        ), 400
+        return redirect(request.referrer or url_for("index_page"))
 
     @app.errorhandler(IntegrityError)
     def _handle_integrity_error(e: IntegrityError):
@@ -29,4 +25,4 @@ def add_error_handlers(app: Flask):
         else:
             errors["error"] = "unknown"
 
-        return redirect(request.referrer or url_for("index_page")), 400
+        return redirect(request.referrer or url_for("index_page"))
