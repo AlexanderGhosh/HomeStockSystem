@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 def add_error_handlers(app: Flask):
     @app.errorhandler(ValidationError)
     def _handle_validation_error(e: ValidationError):
-        """Converts pydantic validation errors into 400."""
+        """Formats ValidationError as a redirect to self."""
         errors = {}
 
         for error in e.errors():
@@ -17,7 +17,7 @@ def add_error_handlers(app: Flask):
 
     @app.errorhandler(IntegrityError)
     def _handle_integrity_error(e: IntegrityError):
-        """Converts pydantic IntegrityError into 400."""
+        """Formats IntegrityError as a redirect to self."""
         errors = {}
         error_code = getattr(e.orig, "sqlite_errorcode", None)
         if error_code is not None:
