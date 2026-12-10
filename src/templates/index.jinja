@@ -1,1 +1,7 @@
-<p>The index page</p>
+{% set page_name = 'overview' %}
+{% set active_page = page_name %}
+{% extends 'layout.jinja' %}
+
+{% block content %}
+    <p>The index page</p>
+{% endblock %}

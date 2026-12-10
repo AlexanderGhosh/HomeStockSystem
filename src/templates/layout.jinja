@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    <script src="{{ url_for('static', filename='js/formatting.js') }}"></script>
+    <script>
+        document.title = toTitleCase('{{ page_name }}')
+    </script>
+    {% block title %}
+        <title>Layout</title>
+    {% endblock %}
+    {% block scripts %}{% endblock %}
+</head>
+<body>
+<div class="app-shell">
+    {% include 'sidebar.jinja' %}
+    <main class="main-area">
+        {% block content %}{% endblock %}
+    </main>
+</div>
+<div id="footer">
+    {% block footer %}
+        &copy; Copyright 2026 by Me.
+    {% endblock %}
+</div>
+</body>
+</html>
