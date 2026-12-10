@@ -18,6 +18,7 @@ def main() -> int:
     create_app(
         "HomeStockSystem",
         template_folder=r"C:\Users\AGWDW\PycharmProjects\HomeStockSystem\src\templates",
+        static_folder=r"C:\Users\AGWDW\PycharmProjects\HomeStockSystem\src\static",
     )
     add_error_handlers()
     add_database(make_new=deployment_env == "local", seed_db=deployment_env == "local")

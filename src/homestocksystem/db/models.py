@@ -1,15 +1,26 @@
 from datetime import datetime
+from typing import Any
 
-from sqlalchemy import Column, Date, ForeignKey, Integer, String
+from sqlalchemy import JSON, Column, Date, ForeignKey, Integer, String, Table
+from sqlalchemy.orm import Mapped, relationship, validates
 
 from homestocksystem.db.database import DbModel
 
+_product_product_category = Table(
+    "product_product_category",
+    DbModel.metadata,
+    Column("product_id", Integer, ForeignKey("products.id")),
+    Column("product_category_id", Integer, ForeignKey("product_categories.id")),
+)
 
-class User(DbModel):
-    __tablename__ = "users"
+
+class ProductCategory(DbModel):
+    __tablename__ = "product_categories"
     id = Column(Integer, primary_key=True)
-    name = Column(String(50), nullable=False)
-    email = Column(String(120), nullable=False)
+    name = Column(String(50), nullable=False, unique=True)
+    products: Mapped[set[Product]] = relationship(
+        secondary=_product_product_category, back_populates="categories"
+    )
 
 
 class Product(DbModel):
@@ -17,7 +28,18 @@ class Product(DbModel):
     id = Column(Integer, primary_key=True)
     name = Column(String(50), nullable=False, unique=True)
     description = Column(String(120), nullable=False)
+    meta_data = Column(JSON, nullable=False, default={})
     date_created = Column(Date, nullable=False, default=datetime.now())
+    categories: Mapped[set[ProductCategory]] = relationship(
+        secondary=_product_product_category,
+        back_populates="products",
+    )
+
+    @validates("meta_data")
+    def validate_meta(self, _key: str, value: Any) -> dict[str, Any]:
+        if not isinstance(value, dict):
+            raise TypeError("meta_data must be a dict")
+        return value
 
 
 class Item(DbModel):
