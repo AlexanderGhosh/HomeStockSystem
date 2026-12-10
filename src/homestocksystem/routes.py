@@ -6,12 +6,11 @@ from homestocksystem.requests import CreateProductRequest
 
 
 def load_routes():
-    @endpoint('/')
+    @endpoint("/")
     def index():
         all_users = User.query.all()
         a = all_users[0]
         return render_template("index.html", name=a.name)
-
 
     @endpoint("/product", "POST", form_type=CreateProductRequest)
     def create_product(request_body: CreateProductRequest):

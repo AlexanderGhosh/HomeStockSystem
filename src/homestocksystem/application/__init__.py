@@ -1,10 +1,11 @@
 """General funcs for initialising the application"""
+
 from flask import Flask
 
 _app: Flask
 
 
-def create_app(name: str, /, *, template_folder: str = 'templates') -> None:
+def create_app(name: str, /, *, template_folder: str = "templates") -> None:
     global _app
     _app = Flask(name, template_folder=template_folder)
 
