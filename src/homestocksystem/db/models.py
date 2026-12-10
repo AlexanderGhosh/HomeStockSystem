@@ -24,6 +24,8 @@ class ProductCategory(DbModel):
 
 
 class Product(DbModel):
+    """A product which was purchased this dones not link to price."""
+
     __tablename__ = "products"
     id = Column(Integer, primary_key=True)
     name = Column(String(50), nullable=False, unique=True)
@@ -42,8 +44,21 @@ class Product(DbModel):
         return value
 
 
-class Item(DbModel):
-    __tablename__ = "items"
+class Basket(DbModel):
+    """A collection of items."""
+
+    __tablename__ = "baskets"
     id = Column(Integer, primary_key=True)
-    product_id = Column(Integer, ForeignKey("products.id"), nullable=False)
     date_created = Column(Date, nullable=False, default=datetime.now())
+    items: Mapped[set[BasketItem]] = relationship(
+        back_populates=BasketItem.basket.__name__
+    )
+
+
+class BasketItem(DbModel):
+    """A basket item which was purchased this dones not link to price."""
+
+    __tablename__ = "basket_items"
+    id = Column(Integer, primary_key=True)
+    product_id = Column(Integer, ForeignKey("products.id"))
+    basket: Mapped[Basket] = relationship(back_populates=Basket.items.__name__)
