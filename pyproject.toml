@@ -1,0 +1,66 @@
+[project]
+name = "homestocksystem"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Alexander Ghosh", email = "AGWDW@outlook.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "flask>=3.1.3",
+    "flask-sqlalchemy>=3.1.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.10",
+]
+
+[project.scripts]
+homestocksystem = "homestocksystem:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E", # Basic formatting mistakes (spacing, line layout)
+    "F", # Obvious errors: unused imports, typos in variable names
+    "W", # Minor tidiness issues like trailing spaces
+    "I", # Keeps imports in a consistent order
+    "UP", # Suggests newer, cleaner Python syntax
+    "B", # Catches common bugs and risky patterns
+    "SIM", # Points out code that could be simpler
+    "N", # Checks things are named consistently
+    "S", # Flags potential security problems
+    "PT", # Keeps tests written in a consistent style
+    "RUF", # Ruff's own extra sanity checks
+    "ASYNC", # Catches mistakes that slow down or break async code
+    "C4", # Suggests neater ways to build lists and dicts
+    "PTH", # Prefers the modern way of handling file paths
+    "TID252", # Requires full import paths instead of "../" style ones
+]
+ignore = [
+    "E501",
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = [
+    "S101",
+    "S105", "S106",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+docstring-code-format = true
