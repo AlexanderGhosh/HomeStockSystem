@@ -15,6 +15,7 @@ def endpoint(
     request_body_name: str = "request_body",
 ) -> Callable:
     methods = [method] if isinstance(method, str) else method
+    methods = [method.upper() for method in methods]
 
     def decorator(func: Callable) -> Callable:
         app = get_app()

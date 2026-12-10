@@ -3,7 +3,7 @@ from flask import redirect, render_template, url_for
 from homestocksystem.application.decorators import endpoint
 from homestocksystem.db.database import db_session
 from homestocksystem.db.models import Product, ProductCategory
-from homestocksystem.requests import CreateProductRequest
+from homestocksystem.requests import CreateProductCategoryRequest, CreateProductRequest
 
 
 def load_routes():
@@ -26,4 +26,11 @@ def load_routes():
         product = Product(**request_body.model_dump())
         db_session.add(product)
         db_session.commit()
-        return redirect(url_for("products_page"))
+        return redirect(url_for(products_page.__name__))
+
+    @endpoint("/product/category", "POST")
+    def create_product_category(request_body: CreateProductCategoryRequest):
+        product_category = ProductCategory(**request_body.model_dump())
+        db_session.add(product_category)
+        db_session.commit()
+        return redirect(url_for(categories_page.__name__))

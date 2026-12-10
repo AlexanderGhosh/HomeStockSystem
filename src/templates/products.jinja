@@ -2,8 +2,6 @@
 {% set active_page = page_name %}
 {% extends 'layout.jinja' %}
 
-{% include 'createProductModal.jinja' %}
-
 {% block scripts %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
     <script src="{{ url_for('static', filename='js/products.js') }}"></script>
@@ -82,4 +80,6 @@
             </table>
         </div>
     </section>
+
+    {% include 'createProductModal.jinja' %}
 {% endblock %}

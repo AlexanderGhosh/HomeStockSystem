@@ -4,6 +4,7 @@
 
 {% block scripts %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/categories.css') }}">
+    <script src="{{ url_for('static', filename='js/createProductCategoryModal.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -13,7 +14,7 @@
             <h1>Categories</h1>
             <p class="page-description">All product categories.</p>
         </div>
-        <button class="primary-button" type="button" aria-label="Add a category">
+        <button class="primary-button" type="button" aria-label="Add a category" onclick="openCreateProductCategoryModal()">
             <img src='{{ url_for('static', filename='icons/plus.svg') }}' alt="">
             Add category
         </button>
@@ -45,4 +46,6 @@
             {% endfor %}
         </div>
     </section>
+
+    {% include 'createProductCategoryModal.jinja' %}
 {% endblock %}

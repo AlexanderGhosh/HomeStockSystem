@@ -6,5 +6,9 @@ class CreateProductRequest(BaseModel):
     description: str | None = None
 
 
+class CreateProductCategoryRequest(BaseModel):
+    name: str
+
+
 class CreateItemRequest(BaseModel):
     product_name: str  # this is the product name

@@ -1,0 +1,17 @@
+{% extends 'modal_layout.jinja' %}
+{% block content %}
+    <form class="product-form" action="{{ url_for('create_product_category') }}" method="post">
+        <h2 class="modal-title">Create product category</h2>
+        <p class="modal-description">Add a name for your product category.</p>
+
+        <div class="form-field">
+            <label for="product-category-name">Name</label>
+            <input id="product-category-name" name="name" type="text" maxlength="50" required autofocus>
+        </div>
+
+        <div class="form-actions">
+            <button class="secondary-button" type="button" onclick="closeModal()">Cancel</button>
+            <button class="primary-button" type="submit">Create category</button>
+        </div>
+    </form>
+{% endblock %}
