@@ -1,96 +1,57 @@
 {% set page_name = 'categories' %}
 {% set active_page = page_name %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+{% extends 'layout.jinja' %}
+
+{% block scripts %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
-    <script src="{{ url_for('static', filename='js/formatting.js') }}"></script>
-    <title>Categories</title>
-    <script>
-        function formatDateCreated(element_id, date_created) {
-            document.getElementById(element_id.toString()).textContent = formatRelativeDate(date_created)
-        }
+{% endblock %}
 
-        document.title = toTitleCase('{{ page_name }}')
-    </script>
-</head>
-<body>
-<div class="app-shell">
-    {% include 'sidebar.jinja' %}
+{% block content %}
+    <header class="page-heading">
+        <div>
+            <p class="eyebrow">Workspace <span aria-hidden="true">/</span> Categories</p>
+            <h1>Categories</h1>
+            <p class="page-description">All product categories.</p>
+        </div>
+        <button class="primary-button" type="button" aria-label="Add a category">
+            <img src='{{ url_for('static', filename='icons/plus.svg') }}' alt="">
+            Add category
+        </button>
+    </header>
 
-    <main class="main-area">
-        <header class="page-heading">
+    <section class="products-panel" aria-labelledby="category-list-title">
+        <div class="panel-heading">
             <div>
-                <p class="eyebrow">Workspace <span aria-hidden="true">/</span> Categories</p>
-                <h1>Categories</h1>
-                <p class="page-description">All products categories.</p>
+                <h2 class="panel-title" id="category-list-title">All categories</h2>
+                <p class="panel-subtitle">A quick look at the current product categories.</p>
             </div>
-            <button class="primary-button" type="button" aria-label="Add a category">
-                <img src='{{ url_for('static', filename='icons/plus.svg') }}' alt="">
-                Add product
-            </button>
-        </header>
-
-        <section class="products-panel" aria-labelledby="product-list-title">
-            <div class="panel-heading">
-                <div>
-                    <h2 class="panel-title" id="product-list-title">All products categories</h2>
-                    <p class="panel-subtitle">A quick look at the all current product categories.</p>
-                </div>
-                <div class="panel-actions">
-                    <label class="search-box">
-                        <img src='{{ url_for('static', filename='icons/search.svg') }}' alt="">
-                        <input type="search" placeholder="Search Categories...">
-                    </label>
-                    <button class="filter-button" type="button">
-                        <img src='{{ url_for('static', filename='icons/filter.svg') }}' alt="">
-                        Filter
-                    </button>
-                </div>
+            <div class="panel-actions">
+                <label class="search-box">
+                    <img src='{{ url_for('static', filename='icons/search.svg') }}' alt="">
+                    <input type="search" placeholder="Search categories...">
+                </label>
+                <button class="filter-button" type="button">
+                    <img src='{{ url_for('static', filename='icons/filter.svg') }}' alt="">
+                    Filter
+                </button>
             </div>
+        </div>
 
-            <div class="table-wrap">
-                <table>
-                    <thead>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">Category</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for category in categories %}
                     <tr>
+                        <td>{{ category.name }}</td>
                     </tr>
-                    </thead>
-                    <tbody>
-                    {% for category in categories %}
-                        <tr>
-                            {{ category.name }}
-                            {#                            <td><span class="image-placeholder">N/A</span></td>#}
-                            {#                            <td>#}
-                            {#                                <div class="product-name">{{ product.name }}</div>#}
-                            {#                                <div class="product-description">{{ product.description }}</div>#}
-                            {#                            </td>#}
-                            {#                            <td>#}
-                            {#                                <div class="category-list">#}
-                            {#                                    {% for category in product.categories %}#}
-                            {#                                        <span class="category-pill">{{ category.name }}</span>#}
-                            {#                                    {% endfor %}#}
-                            {#                                </div>#}
-                            {#                            </td>#}
-                            {#                            <td id="{{ product.id }}">#}
-                            {#                                <script>#}
-                            {#                                    formatDateCreated({{ product.id }}, {{ product.date_created | tojson }})#}
-                            {#                                </script>#}
-                            {#                            </td>#}
-                            {#                            <td>#}
-                            {#                                <button class="row-menu" type="button">#}
-                            {#                                    ···#}
-                            {#                                </button>#}
-                            {#                            </td>#}
-                        </tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
-</div>
-</body>
-</html>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+{% endblock %}
