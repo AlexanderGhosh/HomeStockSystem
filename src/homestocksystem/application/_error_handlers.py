@@ -13,4 +13,4 @@ def _handle_validation_error(e: ValidationError):
         field = error["loc"][0]
         errors[field] = error["msg"]
 
-    return render_template("index.jinja", errors=errors, form_data=request.form), 400
+    return render_template("products.jinja", errors=errors, form_data=request.form), 400

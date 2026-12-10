@@ -8,14 +8,18 @@ from homestocksystem.requests import CreateProductRequest
 
 def load_routes():
     @endpoint("/")
-    def index():
+    def index_page():
+        return render_template("index.jinja")
+
+    @endpoint("/products")
+    def products_page():
         products = Product.query.all()
-        return render_template("index.jinja", products=products)
+        return render_template("products.jinja", products=products)
 
     @endpoint("/categories")
-    def categories():
-        all = db_session.query(ProductCategory).all()
-        return render_template("categories.jinja", categories=all)
+    def categories_page():
+        categories = db_session.query(ProductCategory).all()
+        return render_template("categories.jinja", categories=categories)
 
     @endpoint("/product", "POST")
     def create_product(request_body: CreateProductRequest):

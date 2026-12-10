@@ -8,21 +8,20 @@
     <p class="nav-label">Workspace</p>
     <nav aria-label="Main navigation">
         <ul class="nav-list">
-            <li><a class="nav-link" href="#">
+            <li><a class="nav-link {% if active_page == 'overview' %} active {% endif %}"
+                   href="{{ url_for('index_page') }}">
                 <img src='{{ url_for('static', filename='icons/grid.svg') }}' alt="">
                 Overview
             </a></li>
-            <li><a class="nav-link {% if active_page == 'products' %} active {% endif %}" href="#">
+            <li><a class="nav-link {% if active_page == 'products' %} active {% endif %}"
+                   href="{{ url_for('products_page') }}">
                 <img src='{{ url_for('static', filename='icons/bag.svg') }}' alt="">
                 Products
             </a></li>
-            <li><a class="nav-link" href="#">
+            <li><a class="nav-link {% if active_page == 'categories' %} active {% endif %}"
+                   href="{{ url_for('categories_page') }}">
                 <img src='{{ url_for('static', filename='icons/sliders.svg') }}' alt="">
                 Categories
-            </a></li>
-            <li><a class="nav-link" href="#">
-                <img src='{{ url_for('static', filename='icons/graph.svg') }}' alt="">
-                Reports
             </a></li>
         </ul>
     </nav>
