@@ -7,6 +7,17 @@
 {% endblock %}
 
 {% block content %}
+    <header class="page-heading">
+        <div>
+            <p class="eyebrow">Workspace <span aria-hidden="true">/</span> Products</p>
+            <h1>Products</h1>
+            <p class="page-description">All products every registered.</p>
+        </div>
+        <button class="primary-button" type="button" aria-label="Add a product">
+            <img src='{{ url_for('static', filename='icons/plus.svg') }}' alt="">
+            Add product
+        </button>
+    </header>
     <section class="products-panel" aria-labelledby="product-list-title">
         <div class="panel-heading">
             <div>
