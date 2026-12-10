@@ -2,8 +2,11 @@
 {% set active_page = page_name %}
 {% extends 'layout.jinja' %}
 
+{% include 'modal.jinja' %}
+
 {% block scripts %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+    <script src="{{ url_for('static', filename='js/products.js') }}"></script>
 {% endblock %}
 
 {% block content %}
@@ -13,12 +16,13 @@
             <h1>Products</h1>
             <p class="page-description">All products every registered.</p>
         </div>
-        <button class="primary-button" type="button" aria-label="Add a product">
+        <button class="primary-button" type="button" onclick="openCreateProductModal()">
             <img src='{{ url_for('static', filename='icons/plus.svg') }}' alt="">
             Add product
         </button>
     </header>
-    <section class="products-panel" aria-labelledby="product-list-title">
+
+    <section class="products-panel">
         <div class="panel-heading">
             <div>
                 <h2 class="panel-title" id="product-list-title">All products</h2>
