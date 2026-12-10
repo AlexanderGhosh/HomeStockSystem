@@ -1,26 +1,29 @@
 import os
 
 import dotenv
-from flask import Flask, render_template
 
-from homestocksystem.database import db_session, init_db
-
-init_db()
+from homestocksystem.application import (
+    add_database,
+    add_error_handlers,
+    app,
+    create_app,
+)
+from homestocksystem.routes import load_routes
 
 dotenv.load_dotenv()
+deployment_env = os.environ.get("ENVIRONMENT")
 
-app = Flask(__name__)
+def main() -> int:
+    create_app('HomeStockSystem', template_folder=r'C:\Users\AGWDW\PycharmProjects\HomeStockSystem\src\templates')
+    add_error_handlers()
+    add_database(make_new=deployment_env == "local", seed_db=deployment_env == "local")
+    load_routes()
 
-
-@app.teardown_appcontext
-def shutdown_session(exception=None):
-    db_session.remove()
-
-
-@app.route("/")
-def index():
-    return render_template("index.html", name="alex")
-
+    run_config = (
+        {} if deployment_env != "local" else {"debug": True, "use_reloader": False}
+    )
+    app().run(**run_config)
+    return 0
 
 if __name__ == "__main__":
-    app.run(debug=os.environ.get("ENVIRONMENT") == "local")
+    raise SystemExit(main())
