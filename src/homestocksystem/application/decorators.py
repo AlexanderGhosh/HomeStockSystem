@@ -8,11 +8,15 @@ from pydantic import TypeAdapter
 from homestocksystem.application import get_app
 
 
-def endpoint(route: str, method: str | list[str] = "GET"):
+def endpoint(
+    route: str,
+    method: str | list[str] = "GET",
+    *,
+    request_body_name: str = "request_body",
+) -> Callable:
     methods = [method] if isinstance(method, str) else method
 
     def decorator(func: Callable) -> Callable:
-        request_body_name = "request_body"
         app = get_app()
         params = _get_param_types(func)
 
