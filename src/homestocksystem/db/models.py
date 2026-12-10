@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import JSON, Column, Date, ForeignKey, Integer, String, Table
-from sqlalchemy.orm import Mapped, relationship, validates
+from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
 from homestocksystem.db.database import DbModel
 
@@ -50,9 +50,7 @@ class Basket(DbModel):
     __tablename__ = "baskets"
     id = Column(Integer, primary_key=True)
     date_created = Column(Date, nullable=False, default=datetime.now())
-    items: Mapped[set[BasketItem]] = relationship(
-        back_populates=BasketItem.basket.__name__
-    )
+    items: Mapped[set[BasketItem]] = relationship(back_populates="basket")
 
 
 class BasketItem(DbModel):
@@ -61,4 +59,5 @@ class BasketItem(DbModel):
     __tablename__ = "basket_items"
     id = Column(Integer, primary_key=True)
     product_id = Column(Integer, ForeignKey("products.id"))
-    basket: Mapped[Basket] = relationship(back_populates=Basket.items.__name__)
+    basket_id: Mapped[int] = mapped_column(ForeignKey(Basket.__tablename__ + ".id"))
+    basket: Mapped[Basket] = relationship(back_populates="items")
