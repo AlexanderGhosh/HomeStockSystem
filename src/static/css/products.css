@@ -70,6 +70,7 @@ button {
     color: #fff;
 }
 
+.brand-mark img,
 .brand-mark svg {
     width: 20px;
     height: 20px;
@@ -105,6 +106,7 @@ button {
     text-decoration: none;
 }
 
+.nav-link img,
 .nav-link svg {
     width: 18px;
     height: 18px;
@@ -194,10 +196,10 @@ h1 {
     box-shadow: 0 5px 12px rgb(35 133 109 / 15%);
 }
 
+.primary-button img,
 .primary-button svg {
     width: 16px;
     height: 16px;
-    stroke: currentColor;
 }
 
 .products-panel {
@@ -247,12 +249,13 @@ h1 {
     background: #fff;
 }
 
+.search-box img,
 .search-box svg {
     width: 15px;
     height: 15px;
     flex: 0 0 auto;
     color: #9aa4b1;
-    stroke: currentColor;
+    stroke: #9aa4b1;
 }
 
 .search-box input {
@@ -283,6 +286,7 @@ h1 {
     font-weight: 600;
 }
 
+.filter-button img,
 .filter-button svg {
     width: 14px;
     height: 14px;
@@ -499,6 +503,7 @@ tbody tr:hover {
         font-size: 11px;
     }
 
+    .nav-link img,
     .nav-link svg {
         width: 15px;
         height: 15px;

@@ -1,0 +1,30 @@
+<aside class="sidebar">
+    <a class="brand" href="#" aria-label="HomeStock home">
+        <span class="brand-mark" aria-hidden="true">
+            <img src='{{ url_for('static', filename='icons/house.svg') }}' alt="Search">
+        </span>
+        Home Stock
+    </a>
+    <p class="nav-label">Workspace</p>
+    <nav aria-label="Main navigation">
+        <ul class="nav-list">
+            <li><a class="nav-link" href="#">
+                <img src='{{ url_for('static', filename='icons/grid.svg') }}' alt="">
+                Overview
+            </a></li>
+            <li><a class="nav-link {% if active_page == 'products' %} active {% endif %}" href="#">
+                <img src='{{ url_for('static', filename='icons/bag.svg') }}' alt="">
+                Products
+            </a></li>
+            <li><a class="nav-link" href="#">
+                <img src='{{ url_for('static', filename='icons/sliders.svg') }}' alt="">
+                Categories
+            </a></li>
+            <li><a class="nav-link" href="#">
+                <img src='{{ url_for('static', filename='icons/graph.svg') }}' alt="">
+                Reports
+            </a></li>
+        </ul>
+    </nav>
+
+</aside>
