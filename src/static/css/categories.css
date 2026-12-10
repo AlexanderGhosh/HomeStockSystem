@@ -1,0 +1,23 @@
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    padding: 0 23px 23px;
+}
+
+.category-card {
+    display: flex;
+    min-height: 88px;
+    align-items: center;
+    padding: 18px;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.category-name {
+    margin: 0;
+    color: #293548;
+    font-size: 13px;
+    font-weight: 680;
+}

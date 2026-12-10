@@ -4,6 +4,7 @@
 
 {% block scripts %}
     <link rel="stylesheet" href="{{ url_for('static', filename='css/products.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/categories.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -37,21 +38,12 @@
             </div>
         </div>
 
-        <div class="table-wrap">
-            <table>
-                <thead>
-                <tr>
-                    <th scope="col">Category</th>
-                </tr>
-                </thead>
-                <tbody>
-                {% for category in categories %}
-                    <tr>
-                        <td>{{ category.name }}</td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+        <div class="category-grid">
+            {% for category in categories %}
+                <article class="category-card">
+                    <h3 class="category-name">{{ category.name }}</h3>
+                </article>
+            {% endfor %}
         </div>
     </section>
 {% endblock %}
