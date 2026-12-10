@@ -2,8 +2,12 @@ from flask import redirect, render_template, url_for
 
 from homestocksystem.application.decorators import endpoint
 from homestocksystem.db.database import db_session
-from homestocksystem.db.models import Product, ProductCategory
-from homestocksystem.requests import CreateProductCategoryRequest, CreateProductRequest
+from homestocksystem.db.models import Basket, BasketItem, Product, ProductCategory
+from homestocksystem.requests import (
+    CreateBasketItemRequest,
+    CreateProductCategoryRequest,
+    CreateProductRequest,
+)
 
 
 def load_routes():
@@ -34,3 +38,24 @@ def load_routes():
         db_session.add(product_category)
         db_session.commit()
         return redirect(url_for(categories_page.__name__))
+
+    @endpoint("/basket", "POST")
+    def create_basket(request_body: list[CreateBasketItemRequest]):
+        products_by_name = {
+            product.name: product for product in db_session.query(Product).all()
+        }
+        basket = Basket()
+        db_session.add(basket)
+        for item in request_body:
+            product = products_by_name.get(item.product_name)
+            if product is None:
+                product = Product(
+                    name=item.product_name,
+                    description=item.product_description or "",
+                )
+                db_session.add(product)
+                products_by_name[item.product_name] = product
+            for _ in range(item.quantity):
+                db_session.add(BasketItem(product=product, basket=basket))
+        db_session.commit()
+        return "", 201

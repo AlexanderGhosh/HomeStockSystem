@@ -1,6 +1,7 @@
 import inspect
 from collections.abc import Callable
 from functools import wraps
+from typing import Any
 
 from flask import request
 from pydantic import TypeAdapter
@@ -29,15 +30,34 @@ def endpoint(
         @app.route(route, methods=methods)
         @wraps(func)
         def inner(*args, **kwargs):
-            if adapter is not None:
-                parsed = adapter.validate_python(request.form.to_dict())
-                kwargs[request_body_name] = parsed
+            parsed = None
+            if request.headers.get("Content-Type") == "application/json":
+                parsed = _parse_json(adapter)
+            elif request.headers.get("Content-Type") in [
+                "application/www-form-urlencoded",
+                "multipart/form-data",
+            ]:
+                parsed = _parse_form(adapter)
+            kwargs[request_body_name] = parsed
 
             return func(*args, **kwargs)
 
         return inner
 
     return decorator
+
+
+def _parse_form(adapter: TypeAdapter | None) -> Any | None:
+    if adapter is None:
+        return None
+    parsed = adapter.validate_python(request.form.to_dict())
+    return parsed
+
+
+def _parse_json(adapter: TypeAdapter | None) -> Any | None:
+    if adapter is None:
+        return None
+    return adapter.validate_python(request.get_json())
 
 
 def _get_param_types(func):

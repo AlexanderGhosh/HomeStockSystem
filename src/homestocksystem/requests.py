@@ -10,5 +10,7 @@ class CreateProductCategoryRequest(BaseModel):
     name: str
 
 
-class CreateItemRequest(BaseModel):
-    product_name: str  # this is the product name
+class CreateBasketItemRequest(BaseModel):
+    product_name: str
+    product_description: str | None = None
+    quantity: int = 1

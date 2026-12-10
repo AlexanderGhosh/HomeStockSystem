@@ -7,11 +7,10 @@ def add_error_handlers(app: Flask):
     @app.errorhandler(ValidationError)
     def _handle_validation_error(e: ValidationError):
         """Formats ValidationError as a redirect to self."""
-        errors = {}
+        errors = []
 
         for error in e.errors():
-            field = error["loc"][0]
-            errors[field] = error["msg"]
+            errors.append({"msg": error["msg"]})
 
         return redirect(request.referrer or url_for("index_page"))
 

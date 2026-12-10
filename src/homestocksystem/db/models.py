@@ -59,5 +59,6 @@ class BasketItem(DbModel):
     __tablename__ = "basket_items"
     id = Column(Integer, primary_key=True)
     product_id = Column(Integer, ForeignKey("products.id"))
+    product: Mapped[Product] = relationship()
     basket_id: Mapped[int] = mapped_column(ForeignKey(Basket.__tablename__ + ".id"))
     basket: Mapped[Basket] = relationship(back_populates="items")
