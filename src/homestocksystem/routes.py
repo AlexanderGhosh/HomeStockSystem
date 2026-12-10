@@ -1,4 +1,4 @@
-from flask import redirect, render_template
+from flask import redirect, render_template, url_for
 
 from homestocksystem.application.decorators import endpoint
 from homestocksystem.db.database import db_session
@@ -23,5 +23,7 @@ def load_routes():
 
     @endpoint("/product", "POST")
     def create_product(request_body: CreateProductRequest):
-        print(request_body.model_dump())
-        return redirect("/")
+        product = Product(**request_body.model_dump())
+        db_session.add(product)
+        db_session.commit()
+        return redirect(url_for("products_page"))

@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modal_layout.css') }}">
+
+<script>
+    function closeModal() {
+        let elem = document.getElementById('modal')
+        elem.style |= undefined;
+        elem.style.display = 'none'
+    }
+</script>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        {% block content %}{% endblock %}
+    </div>
+</div>

@@ -1,0 +1,22 @@
+{% extends 'modal_layout.jinja' %}
+{% block content %}
+    <form class="product-form" action="/product" method="post">
+        <h2 class="modal-title">Create product</h2>
+        <p class="modal-description">Add a name and description for your product.</p>
+
+        <div class="form-field">
+            <label for="product-name">Name</label>
+            <input id="product-name" name="name" type="text" maxlength="50" required>
+        </div>
+
+        <div class="form-field">
+            <label for="product-description">Description</label>
+            <textarea id="product-description" name="description" maxlength="120" rows="4" required></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button class="secondary-button" type="button" onclick="closeModal()">Cancel</button>
+            <button class="primary-button" type="submit">Create product</button>
+        </div>
+    </form>
+{% endblock %}
