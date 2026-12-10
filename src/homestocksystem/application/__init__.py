@@ -10,7 +10,7 @@ def create_app(name: str, /, *, template_folder: str = "templates") -> None:
     _app = Flask(name, template_folder=template_folder)
 
 
-def app() -> Flask:
+def get_app() -> Flask:
     return _app
 
 

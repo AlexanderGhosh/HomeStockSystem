@@ -1,10 +1,10 @@
 from flask import render_template, request
 from pydantic import ValidationError
 
-from homestocksystem.application import app
+from homestocksystem.application import get_app
 
 
-@app().errorhandler(ValidationError)
+@get_app().errorhandler(ValidationError)
 def _handle_validation_error(e: ValidationError):
     """Converts pydantic validation errors into 400."""
     errors = {}

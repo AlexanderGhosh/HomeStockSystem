@@ -5,8 +5,8 @@ import dotenv
 from homestocksystem.application import (
     add_database,
     add_error_handlers,
-    app,
     create_app,
+    get_app,
 )
 from homestocksystem.routes import load_routes
 
@@ -31,7 +31,7 @@ def main() -> int:
             "use_reloader": False,  # prevents the app being loaded twice at start up
         }
     )
-    app().run(**run_config)
+    get_app().run(**run_config)
     return 0
 
 

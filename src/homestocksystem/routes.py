@@ -12,7 +12,7 @@ def load_routes():
         a = all_users[0]
         return render_template("index.html", name=a.name)
 
-    @endpoint("/product", "POST", form_type=CreateProductRequest)
+    @endpoint("/product", "POST")
     def create_product(request_body: CreateProductRequest):
         print(request_body.model_dump())
         return redirect("/")
