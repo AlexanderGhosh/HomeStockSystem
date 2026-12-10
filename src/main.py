@@ -4,10 +4,10 @@ import dotenv
 
 from homestocksystem.application import (
     add_database,
-    add_error_handlers,
     create_app,
     get_app,
 )
+from homestocksystem.application.error_handlers import add_error_handlers
 from homestocksystem.routes import load_routes
 
 dotenv.load_dotenv()
@@ -15,12 +15,12 @@ deployment_env = os.environ.get("ENVIRONMENT")
 
 
 def main() -> int:
-    create_app(
+    app = create_app(
         "HomeStockSystem",
         template_folder=r"C:\Users\AGWDW\PycharmProjects\HomeStockSystem\src\templates",
         static_folder=r"C:\Users\AGWDW\PycharmProjects\HomeStockSystem\src\static",
     )
-    add_error_handlers()
+    add_error_handlers(app)
     add_database(make_new=deployment_env == "local", seed_db=deployment_env == "local")
     load_routes()
 

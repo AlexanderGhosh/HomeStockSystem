@@ -7,17 +7,14 @@ _app: Flask
 
 def create_app(
     name: str, /, *, template_folder: str = "templates", static_folder: str = "static"
-) -> None:
+) -> Flask:
     global _app
     _app = Flask(name, template_folder=template_folder, static_folder=static_folder)
+    return _app
 
 
 def get_app() -> Flask:
     return _app
-
-
-def add_error_handlers() -> None:
-    from homestocksystem.application import _error_handlers  # noqa: F401
 
 
 def add_database(*, make_new: bool = False, seed_db: bool = False) -> None:
