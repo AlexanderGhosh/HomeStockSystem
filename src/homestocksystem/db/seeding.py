@@ -62,24 +62,41 @@ def seed_db():
 
 def _seed_products():
     """Seeds the database with products."""
-    #
     now = datetime.now()
-    db_session.add_all(
-        Product(
-            name=name,
-            description=description,
-            date_created=now + timedelta(days=-random.randint(0, 700)),
-            categories=set(
-                random.choices(ProductCategory.query.all(), k=random.randint(1, 5))
-            ),
+    existing_names = {name for (name,) in db_session.query(Product.name).all()}
+    categories = ProductCategory.query.all()
+
+    products = []
+    for name, description in _PRODUCTS:
+        if name in existing_names:
+            continue
+
+        existing_names.add(name)
+        products.append(
+            Product(
+                name=name,
+                description=description,
+                date_created=now + timedelta(days=-random.randint(0, 700)),
+                categories=set(
+                    random.choices(categories, k=random.randint(1, 5))
+                ),
+            )
         )
-        for name, description in _PRODUCTS
-    )
+    db_session.add_all(products)
 
 
 def _seed_product_types():
     """Seeds the database with product types."""
-    db_session.add_all(
-        ProductCategory(name=type_name) for type_name in _PRODUCT_CATEGORY
-    )
+    existing_names = {
+        name for (name,) in db_session.query(ProductCategory.name).all()
+    }
+    categories = []
+    for type_name in _PRODUCT_CATEGORY:
+        if type_name in existing_names:
+            continue
+
+        existing_names.add(type_name)
+        categories.append(ProductCategory(name=type_name))
+
+    db_session.add_all(categories)
     db_session.flush()

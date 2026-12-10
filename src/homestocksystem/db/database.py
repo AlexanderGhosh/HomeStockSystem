@@ -1,3 +1,4 @@
+import contextlib
 import os
 from pathlib import Path
 
@@ -42,9 +43,11 @@ def _normalise_path(database_url: str) -> Path:
 
 
 def _assert_sql_light(database_path: Path, make_new: bool) -> None:
-    if make_new:
-        database_path.unlink(missing_ok=True)
-    database_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with contextlib.suppress(PermissionError):
+        if make_new:
+            database_path.unlink(missing_ok=True)
+        database_path.parent.mkdir(parents=True, exist_ok=True)
 
 
 def init_db(*, make_new: bool = False) -> None:
