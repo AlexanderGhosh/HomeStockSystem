@@ -38,7 +38,8 @@ def endpoint(
                 "multipart/form-data",
             ]:
                 parsed = _parse_form(adapter)
-            kwargs[request_body_name] = parsed
+            if parsed is not None:
+                kwargs[request_body_name] = parsed
 
             return func(*args, **kwargs)
 
